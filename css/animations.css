@@ -1,0 +1,196 @@
+/* ==========================================
+   PARA GABRIANA
+   Animaciones ambientales y de interacción
+   ========================================== */
+
+
+/* ==========================================
+   1. APARICIÓN DEL CONTENIDO
+   ========================================== */
+
+.welcome-content {
+    animation: welcomeAppear 1.4s ease both;
+}
+
+@keyframes welcomeAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   2. MOVIMIENTO AMBIENTAL DE LAS LUCES
+   ========================================== */
+
+.glow-one {
+    animation: blueGlow 7s ease-in-out infinite alternate;
+}
+
+.glow-two {
+    animation: goldGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes blueGlow {
+
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.22;
+    }
+
+    to {
+        transform: translate(-25px, 30px) scale(1.2);
+        opacity: 0.4;
+    }
+
+}
+
+@keyframes goldGlow {
+
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(25px, -20px) scale(1.15);
+    }
+
+}
+
+
+/* ==========================================
+   3. FLOTACIÓN DEL SOBRE
+   ========================================== */
+
+.envelope {
+    animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+
+}
+
+
+/* ==========================================
+   4. BRILLO DEL SELLO
+   ========================================== */
+
+.wax-seal {
+    animation: sealShine 3s ease-in-out infinite;
+}
+
+@keyframes sealShine {
+
+    0%,
+    100% {
+        box-shadow:
+            0 3px 9px rgba(0, 0, 0, 0.3),
+            inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    50% {
+        box-shadow:
+            0 3px 16px rgba(212, 175, 106, 0.45),
+            inset 0 2px 7px rgba(255, 255, 255, 0.7);
+    }
+
+}
+
+
+/* ==========================================
+   5. INTERACCIÓN CON EL SOBRE
+   ========================================== */
+
+@media (hover: hover) {
+
+    .envelope:hover {
+        filter: brightness(1.12);
+    }
+
+}
+
+.envelope:active {
+    filter: brightness(1.15);
+}
+
+
+/* ==========================================
+   6. APERTURA DEL SOBRE
+   ========================================== */
+
+/* Detener la flotación al abrir */
+
+.envelope.is-opening {
+    animation: none;
+
+    cursor: default;
+    filter: none;
+}
+
+
+/* Animación de la solapa */
+
+.envelope.is-opening .envelope-flap {
+    transform: rotateX(180deg);
+
+    transition:
+        transform 1s ease-in-out;
+}
+
+
+/* Desaparición del sello */
+
+.envelope.is-opening .wax-seal {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.3)
+        rotate(25deg);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.6s ease;
+}
+
+
+/* ==========================================
+   7. ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}

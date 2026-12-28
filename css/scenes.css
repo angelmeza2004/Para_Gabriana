@@ -1,0 +1,1667 @@
+/* ==========================================
+   PARA GABRIANA
+   ESCENAS PRINCIPALES
+   Celebración, regalo y galería
+   ========================================== */
+
+
+/* ==========================================
+   1. TRANSICIONES GENERALES
+   ========================================== */
+
+.scene-exit {
+    animation: sceneExit 0.5s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes sceneExit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+@keyframes sceneEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   2. ESCENA DE CUMPLEAÑOS
+   ========================================== */
+
+.birthday-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 45px 20px 55px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255, 255, 255, 0.85),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #DCECF8 0%,
+            #95BFE3 48%,
+            #78A9D2 100%
+        );
+
+    color: #430711;
+    box-sizing: border-box;
+}
+
+.birthday-screen[hidden] {
+    display: none !important;
+}
+
+.birthday-screen::before,
+.birthday-screen::after {
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+    filter: blur(65px);
+}
+
+.birthday-screen::before {
+    top: -90px;
+    left: -70px;
+
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.birthday-screen::after {
+    right: -90px;
+    bottom: -90px;
+
+    background: rgba(212, 175, 106, 0.35);
+}
+
+.birthday-screen.scene-enter {
+    animation: sceneEnter 0.9s ease both;
+}
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 580px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: auto;
+
+    text-align: center;
+
+    animation: birthdayAppear 1.2s ease both;
+}
+
+@keyframes birthdayAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   3. ENCABEZADO DE CUMPLEAÑOS
+   ========================================== */
+
+.birthday-eyebrow {
+    margin-bottom: 14px;
+
+    color: #650D1B;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.birthday-title {
+    max-width: 520px;
+    margin-bottom: 12px;
+
+    color: #430711;
+
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.birthday-title span {
+    display: block;
+
+    color: #650D1B;
+    font-style: italic;
+}
+
+.birthday-subtitle {
+    max-width: 380px;
+
+    color: #59434A;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   4. PASTEL DE CUMPLEAÑOS
+   ========================================== */
+
+.cake-container {
+    --cake-scale: 1;
+
+    position: relative;
+
+    width: 260px;
+    height: 230px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    margin: 15px auto 10px;
+
+    animation: cakeFloat 4s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            scale(var(--cake-scale));
+    }
+
+    50% {
+        transform:
+            translateY(-7px)
+            scale(var(--cake-scale));
+    }
+}
+
+
+/* ==========================================
+   5. VELAS Y LLAMAS
+   ========================================== */
+
+.cake-candles {
+    position: absolute;
+    top: 5px;
+
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+    gap: 23px;
+}
+
+.candle {
+    position: relative;
+
+    width: 10px;
+    height: 38px;
+
+    border-radius: 4px 4px 2px 2px;
+
+    background: linear-gradient(
+        90deg,
+        #D4AF6A,
+        #FFF4D5,
+        #D4AF6A
+    );
+
+    box-shadow: 0 2px 5px rgba(67, 7, 17, 0.15);
+}
+
+.candle-flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+
+    width: 11px;
+    height: 17px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50% 50% 50% 0;
+
+    background: linear-gradient(
+        180deg,
+        #FFF4B5,
+        #E6A33A
+    );
+
+    box-shadow:
+        0 0 10px rgba(255, 190, 70, 0.8),
+        0 0 20px rgba(255, 190, 70, 0.4);
+
+    animation: candleFlicker 1.2s ease-in-out infinite alternate;
+}
+
+.candle:nth-child(2) .candle-flame {
+    animation-delay: 0.4s;
+}
+
+.candle:nth-child(3) .candle-flame {
+    animation-delay: 0.8s;
+}
+
+@keyframes candleFlicker {
+    from {
+        transform: translateX(-50%) rotate(-5deg) scale(1);
+        opacity: 0.85;
+    }
+
+    to {
+        transform: translateX(-50%) rotate(5deg) scale(1.12);
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   6. CUERPO Y DECORACIÓN DEL PASTEL
+   ========================================== */
+
+.cake {
+    position: relative;
+
+    width: 190px;
+    height: 112px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    z-index: 2;
+}
+
+.cake-top {
+    position: relative;
+
+    z-index: 3;
+
+    width: 190px;
+    height: 30px;
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        180deg,
+        #FFFDF9,
+        #DCECF8
+    );
+}
+
+.cake-middle {
+    position: relative;
+
+    width: 178px;
+    height: 48px;
+
+    margin-top: -13px;
+
+    border-radius: 9px 9px 14px 14px;
+
+    background: linear-gradient(
+        90deg,
+        #78A9D2,
+        #BBDDF3,
+        #78A9D2
+    );
+
+    border-bottom: 5px solid #650D1B;
+
+    box-shadow:
+        inset 0 5px 9px rgba(255, 255, 255, 0.4),
+        0 4px 8px rgba(67, 7, 17, 0.12);
+}
+
+.cake-bottom {
+    position: relative;
+
+    width: 190px;
+    height: 45px;
+
+    margin-top: -3px;
+
+    border-radius: 10px 10px 16px 16px;
+
+    background: linear-gradient(
+        90deg,
+        #DCECF8,
+        #FFFFFF,
+        #95BFE3
+    );
+
+    box-shadow:
+        inset 0 -6px 10px rgba(120, 169, 210, 0.2),
+        0 5px 12px rgba(67, 7, 17, 0.12);
+}
+
+.cake-decoration {
+    position: absolute;
+    bottom: 13px;
+
+    z-index: 4;
+
+    color: #8B1728;
+    font-size: 13px;
+    letter-spacing: 12px;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: -4px;
+
+    width: 230px;
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        180deg,
+        #FFF4E8,
+        #D4AF6A
+    );
+
+    box-shadow: 0 5px 12px rgba(67, 7, 17, 0.15);
+}
+
+
+/* ==========================================
+   7. MENSAJE DE CUMPLEAÑOS
+   ========================================== */
+
+.birthday-message {
+    max-width: 440px;
+
+    margin-top: 22px;
+    padding: 20px 22px;
+
+    border: 1px solid rgba(212, 175, 106, 0.65);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.38);
+
+    box-shadow: 0 8px 25px rgba(67, 7, 17, 0.06);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.birthday-message p {
+    margin-bottom: 12px;
+
+    color: #430711;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.birthday-message p:last-of-type {
+    margin-bottom: 0;
+}
+
+.birthday-heart {
+    display: inline-block;
+
+    margin-top: 13px;
+
+    color: #8B1728;
+    font-size: 22px;
+
+    animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* ==========================================
+   8. BOTÓN DE CONTINUACIÓN
+   ========================================== */
+
+.birthday-continue {
+    margin-top: 25px;
+    padding: 14px 25px;
+
+    border: 1px solid #D4AF6A;
+    border-radius: 30px;
+
+    background: #650D1B;
+    color: #FFF4E8;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(67, 7, 17, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.birthday-continue:hover {
+    background: #8B1728;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(67, 7, 17, 0.2);
+}
+
+.birthday-continue:active {
+    transform: scale(0.96);
+}
+
+.birthday-continue:focus-visible {
+    outline: 3px solid #D4AF6A;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   9. ESCENA DEL REGALO
+   ========================================== */
+
+.gift-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255, 255, 255, 0.9),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #DCECF8,
+            #95BFE3 55%,
+            #78A9D2
+        );
+
+    color: var(--red-dark);
+    box-sizing: border-box;
+}
+
+.gift-screen[hidden] {
+    display: none !important;
+}
+
+.gift-screen.scene-enter {
+    animation: sceneEnter 0.9s ease both;
+}
+
+.gift-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 540px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: auto;
+
+    text-align: center;
+
+    animation: giftSceneAppear 1s ease both;
+}
+
+@keyframes giftSceneAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   10. TEXTOS DEL REGALO
+   ========================================== */
+
+.gift-eyebrow {
+    margin-bottom: 17px;
+
+    color: var(--red-main);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.gift-title {
+    margin-bottom: 13px;
+
+    color: var(--red-dark);
+
+    font-family: Georgia, serif;
+    font-size: clamp(31px, 7vw, 45px);
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+.gift-title span {
+    display: block;
+
+    color: var(--red-main);
+    font-style: italic;
+}
+
+.gift-subtitle {
+    max-width: 330px;
+
+    color: #59434A;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   11. ESTRUCTURA DEL REGALO
+   ========================================== */
+
+.gift-container {
+    position: relative;
+
+    width: 280px;
+    height: 270px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 20px auto 5px;
+
+    perspective: 1000px;
+}
+
+.gift-box {
+    position: relative;
+
+    width: 190px;
+    height: 160px;
+
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+
+    animation: giftFloat 3.5s ease-in-out infinite;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes giftFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.gift-body {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 190px;
+    height: 125px;
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 5px 5px 12px 12px;
+
+    background: linear-gradient(
+        135deg,
+        #BBDDF3,
+        #78A9D2
+    );
+
+    box-shadow:
+        0 14px 25px rgba(67, 7, 17, 0.17),
+        inset 0 5px 12px rgba(255, 255, 255, 0.4);
+
+    overflow: hidden;
+    z-index: 2;
+}
+
+
+/* ==========================================
+   12. CINTAS Y DECORACIÓN DEL REGALO
+   ========================================== */
+
+.gift-ribbon-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 26px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        #650D1B,
+        #8B1728,
+        #650D1B
+    );
+
+    z-index: 2;
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+
+    height: 26px;
+
+    transform: translateY(-50%);
+
+    background: linear-gradient(
+        180deg,
+        #8B1728,
+        #650D1B,
+        #430711
+    );
+
+    z-index: 3;
+}
+
+.gift-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: var(--gold-light);
+    font-size: 17px;
+
+    z-index: 3;
+}
+
+
+/* ==========================================
+   13. TAPA Y LAZO DEL REGALO
+   ========================================== */
+
+.gift-lid {
+    position: absolute;
+    top: 5px;
+    left: -9px;
+
+    width: 208px;
+    height: 42px;
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #DCECF8,
+        #95BFE3
+    );
+
+    box-shadow:
+        0 5px 10px rgba(67, 7, 17, 0.15),
+        inset 0 3px 8px rgba(255, 255, 255, 0.55);
+
+    transform-origin: center bottom;
+
+    transition:
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+    z-index: 4;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+
+    width: 48px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(-50%);
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50% 50% 40% 40%;
+
+    background: linear-gradient(
+        135deg,
+        #F0D99E,
+        #C39443
+    );
+
+    color: #650D1B;
+    font-size: 20px;
+
+    box-shadow: 0 3px 8px rgba(67, 7, 17, 0.15);
+}
+
+
+/* ==========================================
+   14. RESPLANDOR Y APERTURA DEL REGALO
+   ========================================== */
+
+.gift-glow {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+
+    width: 170px;
+    height: 170px;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.9),
+        rgba(149, 191, 227, 0.45) 40%,
+        transparent 70%
+    );
+
+    filter: blur(15px);
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gift-box.is-opening {
+    animation: none;
+    cursor: default;
+}
+
+.gift-box.is-opening .gift-lid {
+    transform: translateY(-45px) rotateZ(-12deg);
+}
+
+.gift-box.is-opening ~ .gift-glow {
+    opacity: 1;
+
+    animation: giftGlowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes giftGlowPulse {
+    from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.gift-instruction {
+    margin-top: 10px;
+
+    color: var(--red-main);
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.gift-box:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 9px;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   15. ESCENA DE LA GALERÍA
+   ========================================== */
+
+.gallery-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    padding: 55px 24px 60px;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255, 255, 255, 0.95),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 75%,
+            rgba(255, 255, 255, 0.45),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #EAF3FA 0%,
+            #DCECF8 45%,
+            #95BFE3 100%
+        );
+
+    color: #273D65;
+}
+
+.gallery-screen[hidden] {
+    display: none !important;
+}
+
+.gallery-screen.scene-enter {
+    animation: sceneEnter 0.9s ease both;
+}
+
+
+/* ==========================================
+   16. DECORACIÓN AMBIENTAL DE LA GALERÍA
+   ========================================== */
+
+.gallery-screen::before,
+.gallery-screen::after {
+    content: "";
+
+    position: fixed;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    filter: blur(75px);
+    opacity: 0.5;
+}
+
+.gallery-screen::before {
+    top: -120px;
+    left: -100px;
+
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.gallery-screen::after {
+    right: -130px;
+    bottom: -130px;
+
+    background: rgba(212, 175, 106, 0.3);
+}
+
+
+/* ==========================================
+   17. CONTENIDO Y ENCABEZADO DE LA GALERÍA
+   ========================================== */
+
+.gallery-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.gallery-eyebrow {
+    margin-bottom: 18px;
+
+    color: #650D1B;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+.gallery-title {
+    margin: 0;
+
+    color: #273D65;
+
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 58px);
+
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.gallery-title span {
+    display: block;
+
+    color: #650D1B;
+    font-style: italic;
+}
+
+.gallery-subtitle {
+    max-width: 560px;
+
+    margin: 18px 0 38px;
+
+    color: #435779;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   18. COMPOSICIÓN SCRAPBOOK
+   ========================================== */
+
+.gallery-grid {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    grid-auto-rows: minmax(120px, auto);
+
+    column-gap: 20px;
+    row-gap: 25px;
+
+    align-items: center;
+    justify-items: center;
+
+    padding: 30px 20px 40px;
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+.gallery-grid::before {
+    content: "✦";
+
+    position: absolute;
+    top: 4%;
+    left: 8%;
+
+    color: rgba(139, 23, 40, 0.45);
+
+    font-size: 25px;
+
+    pointer-events: none;
+}
+
+.gallery-grid::after {
+    content: "✧";
+
+    position: absolute;
+    right: 7%;
+    bottom: 5%;
+
+    color: rgba(212, 175, 106, 0.9);
+
+    font-size: 35px;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   19. TARJETAS FOTOGRÁFICAS
+   ========================================== */
+
+.gallery-item {
+    position: relative;
+
+    width: 100%;
+    max-width: 185px;
+    min-width: 0;
+
+    padding: 9px 9px 22px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #FFFDF8
+    );
+
+    border: 1px solid rgba(212, 175, 106, 0.4);
+    border-radius: 3px;
+
+    box-shadow:
+        0 8px 18px rgba(39, 61, 101, 0.13),
+        0 2px 5px rgba(39, 61, 101, 0.08);
+
+    opacity: 0;
+
+    transform:
+        translateY(25px)
+        rotate(0deg)
+        scale(0.94);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.35s ease;
+
+    z-index: 1;
+}
+
+
+/* Cinta decorativa de cada fotografía */
+
+.gallery-item::before {
+    content: "";
+
+    position: absolute;
+
+    top: -9px;
+    left: 50%;
+
+    width: 48px;
+    height: 17px;
+
+    transform: translateX(-50%) rotate(-3deg);
+
+    background: rgba(212, 175, 106, 0.55);
+
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow: 0 2px 4px rgba(67, 7, 17, 0.06);
+
+    z-index: 3;
+}
+
+
+/* Aparición progresiva */
+
+.gallery-item.is-visible {
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        rotate(var(--photo-rotation, 0deg))
+        scale(1);
+}
+
+
+/* Fotografías */
+
+.gallery-item img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    object-fit: contain;
+
+    background: #EAF3FA;
+
+    border-radius: 2px;
+}
+
+
+/* ==========================================
+   20. INCLINACIÓN DE LAS FOTOGRAFÍAS
+   ========================================== */
+
+.gallery-item:nth-child(4n + 1) {
+    --photo-rotation: -3deg;
+}
+
+.gallery-item:nth-child(4n + 2) {
+    --photo-rotation: 2.5deg;
+}
+
+.gallery-item:nth-child(4n + 3) {
+    --photo-rotation: -1.8deg;
+}
+
+.gallery-item:nth-child(4n) {
+    --photo-rotation: 3deg;
+}
+
+
+/* ==========================================
+   21. DISTRIBUCIÓN IRREGULAR DEL SCRAPBOOK
+   ========================================== */
+
+.gallery-item:nth-child(1) {
+    margin-top: 18px;
+}
+
+.gallery-item:nth-child(2) {
+    margin-top: -12px;
+}
+
+.gallery-item:nth-child(3) {
+    margin-top: 22px;
+}
+
+.gallery-item:nth-child(4) {
+    margin-top: -8px;
+}
+
+.gallery-item:nth-child(5) {
+    margin-top: -15px;
+}
+
+.gallery-item:nth-child(6) {
+    margin-top: 18px;
+}
+
+.gallery-item:nth-child(7) {
+    margin-top: -10px;
+}
+
+.gallery-item:nth-child(8) {
+    margin-top: 15px;
+}
+
+.gallery-item:nth-child(9) {
+    margin-top: 12px;
+}
+
+.gallery-item:nth-child(10) {
+    margin-top: -18px;
+}
+
+.gallery-item:nth-child(11) {
+    margin-top: 15px;
+}
+
+.gallery-item:nth-child(12) {
+    margin-top: -10px;
+}
+
+.gallery-item:nth-child(13) {
+    margin-top: 12px;
+}
+
+.gallery-item:nth-child(14) {
+    margin-top: -12px;
+}
+
+
+/* ==========================================
+   22. INTERACCIÓN DE LAS FOTOGRAFÍAS
+   ========================================== */
+
+@media (hover: hover) {
+
+    .gallery-item:hover {
+        transform:
+            translateY(-8px)
+            rotate(0deg)
+            scale(1.06);
+
+        box-shadow:
+            0 17px 32px rgba(39, 61, 101, 0.22);
+
+        z-index: 5;
+    }
+
+}
+
+
+/* ==========================================
+   23. DETALLES DECORATIVOS DEL SCRAPBOOK
+   ========================================== */
+
+.gallery-item:nth-child(3n)::after {
+    content: "✧";
+
+    position: absolute;
+
+    right: -13px;
+    bottom: -12px;
+
+    color: #C39443;
+
+    font-size: 17px;
+
+    pointer-events: none;
+}
+
+.gallery-item:nth-child(5n)::after {
+    content: "♥";
+
+    position: absolute;
+
+    right: -11px;
+    bottom: -13px;
+
+    color: rgba(139, 23, 40, 0.65);
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   24. MENSAJE FINAL DE LA GALERÍA
+   ========================================== */
+
+.gallery-final-message {
+    position: relative;
+
+    max-width: 580px;
+
+    margin-top: 35px;
+    padding: 24px 30px;
+
+    color: #650D1B;
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.gallery-final-message::before {
+    content: "♡";
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #8B1728;
+
+    font-size: 25px;
+    font-style: normal;
+}
+
+
+/* ==========================================
+   25. ADAPTACIÓN PARA TABLETS
+   ========================================== */
+
+@media (max-width: 800px) {
+
+    .gallery-screen {
+        padding: 45px 18px 45px;
+    }
+
+    .gallery-grid {
+        max-width: 650px;
+
+        column-gap: 14px;
+        row-gap: 22px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .gallery-item {
+        padding: 7px 7px 18px;
+    }
+
+}
+
+
+/* ==========================================
+   26. ADAPTACIÓN PARA TELÉFONOS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    /* Cumpleaños */
+
+    .birthday-screen {
+        padding: 35px 17px 45px;
+        justify-content: flex-start;
+    }
+
+    .birthday-content {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .birthday-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .birthday-title {
+        font-size: clamp(30px, 9vw, 39px);
+    }
+
+    .birthday-subtitle {
+        font-size: 14px;
+    }
+
+    .cake-container {
+        --cake-scale: 0.92;
+
+        margin-top: 5px;
+        margin-bottom: 0;
+    }
+
+    .birthday-message {
+        margin-top: 15px;
+        padding: 17px 15px;
+    }
+
+    .birthday-message p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .birthday-continue {
+        width: 100%;
+        max-width: 280px;
+
+        padding: 14px 18px;
+
+        font-size: 13px;
+    }
+
+
+    /* Regalo */
+
+    .gift-screen {
+        padding: 30px 17px;
+    }
+
+    .gift-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .gift-title {
+        font-size: 33px;
+    }
+
+    .gift-subtitle {
+        font-size: 14px;
+    }
+
+    .gift-container {
+        transform: scale(0.92);
+
+        margin-top: 12px;
+        margin-bottom: 0;
+    }
+
+    .gift-instruction {
+        font-size: 12px;
+    }
+
+
+    /* Galería */
+
+    .gallery-screen {
+        padding: 40px 13px 35px;
+    }
+
+    .gallery-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 15px;
+    }
+
+    .gallery-title {
+        font-size: clamp(32px, 8vw, 43px);
+    }
+
+    .gallery-subtitle {
+        max-width: 350px;
+
+        font-size: 13px;
+        line-height: 1.7;
+
+        margin: 15px 0 28px;
+    }
+
+    .gallery-grid {
+        max-width: 470px;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        column-gap: 19px;
+        row-gap: 24px;
+
+        padding: 22px 12px 30px;
+    }
+
+    .gallery-item {
+        max-width: 175px;
+
+        padding: 7px 7px 17px;
+    }
+
+    .gallery-item img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .gallery-item:nth-child(odd) {
+        margin-top: 12px;
+    }
+
+    .gallery-item:nth-child(even) {
+        margin-top: -8px;
+    }
+
+    .gallery-item::before {
+        width: 39px;
+        height: 14px;
+        top: -7px;
+    }
+
+    .gallery-final-message {
+        margin-top: 25px;
+        padding: 18px 15px;
+
+        font-size: 17px;
+    }
+
+}
+
+
+/* ==========================================
+   27. ADAPTACIÓN PARA TELÉFONOS PEQUEÑOS
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    /* Cumpleaños */
+
+    .birthday-screen {
+        padding: 28px 13px 40px;
+    }
+
+    .birthday-title {
+        font-size: 29px;
+    }
+
+    .cake-container {
+        --cake-scale: 0.85;
+
+        margin-top: -5px;
+        margin-bottom: -10px;
+    }
+
+
+    /* Regalo */
+
+    .gift-title {
+        font-size: 29px;
+    }
+
+
+    /* Galería */
+
+    .gallery-screen {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .gallery-grid {
+        column-gap: 12px;
+        row-gap: 19px;
+
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .gallery-item {
+        padding: 5px 5px 14px;
+    }
+
+    .gallery-item::before {
+        width: 32px;
+        height: 12px;
+    }
+
+    .gallery-final-message {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   28. ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene-exit,
+    .birthday-screen.scene-enter,
+    .gift-screen.scene-enter,
+    .gallery-screen.scene-enter {
+        animation: none !important;
+    }
+
+    .birthday-content,
+    .cake-container,
+    .candle-flame,
+    .birthday-heart,
+    .gift-content,
+    .gift-box {
+        animation: none !important;
+    }
+
+    .birthday-continue,
+    .gift-lid,
+    .gallery-item {
+        transition: none !important;
+    }
+
+}

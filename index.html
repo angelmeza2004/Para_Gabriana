@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#650D1B">
+    <meta
+        name="description"
+        content="Una sorpresa especial preparada para Gabriana."
+    >
+
+    <title>Para Gabriana ♥</title>
+
+    <!-- Estilos principales y animaciones -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/scenes.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal de la experiencia -->
+    <main
+        class="birthday-experience"
+        id="birthdayExperience"
+    >
+
+        <!-- Decoración ambiental -->
+        <div
+            class="background-decoration"
+            aria-hidden="true"
+        >
+            <span class="glow glow-one"></span>
+            <span class="glow glow-two"></span>
+        </div>
+
+        <!-- ==========================================
+             ESCENA 1: BIENVENIDA Y SOBRE
+             ========================================== -->
+
+        <section
+            class="welcome-screen"
+            id="welcomeScreen"
+        >
+
+            <div class="welcome-content">
+
+                <p class="eyebrow">
+                    A SPECIAL DAY FOR SOMEONE SPECIAL
+                </p>
+
+                <h1>
+                    Para Gabriana
+                </h1>
+
+                <p class="welcome-message">
+                    Hay pequeños detalles que guardan
+                    grandes sorpresas...
+                </p>
+
+                <!-- Sobre interactivo -->
+                <div class="envelope-container">
+
+                    <div
+                        class="envelope"
+                        id="openEnvelope"
+                        role="group"
+                        tabindex="0"
+                        aria-label="Sobre de Gabriana. Activa para abrirlo."
+                    >
+
+                        <span class="envelope-back"></span>
+
+                        <!-- Carta interior -->
+                        <span class="letter-preview">
+
+                            <span class="letter-title">
+                                Para ti ♥
+                            </span>
+
+                            <span class="letter-message">
+                                Una sorpresa para ti...
+                            </span>
+
+                            <span class="letter-description">
+                                Porque hay personas que merecen
+                                un detalle especial.
+                            </span>
+
+                            <!-- Botón para continuar -->
+                            <button
+                                class="continue-button"
+                                id="continueButton"
+                                type="button"
+                            >
+                                Descubrir mi sorpresa ♥
+                            </button>
+
+                        </span>
+
+                        <span class="envelope-flap"></span>
+
+                        <span class="envelope-front"></span>
+
+                        <!-- Sello del sobre -->
+                        <span
+                            class="wax-seal"
+                            aria-hidden="true"
+                        >
+                            ♥
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Decoración inferior -->
+                <div
+                    class="bottom-decoration"
+                    aria-hidden="true"
+                >
+                    <span>WITH LOVE</span>
+                    <span class="small-heart">♥</span>
+                    <span>MADE FOR YOU</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             ESCENA 2: CELEBRACIÓN DE CUMPLEAÑOS
+             ========================================== -->
+
+        <section
+            class="birthday-screen"
+            id="birthdayScreen"
+            hidden
+            aria-label="Celebración de cumpleaños"
+        >
+
+            <div class="birthday-content">
+
+                <!-- Encabezado -->
+                <p class="birthday-eyebrow">
+                    A DAY JUST FOR YOU
+                </p>
+
+                <h2 class="birthday-title">
+                    ¡Feliz cumpleaños,
+                    <span>Gabriana!</span>
+                </h2>
+
+                <p class="birthday-subtitle">
+                    Hoy es un buen día para celebrar
+                    lo especial que eres.
+                </p>
+
+                <!-- Pastel decorativo -->
+                <div
+                    class="cake-container"
+                    role="img"
+                    aria-label="Pastel de cumpleaños con tres velas"
+                >
+
+                    <div class="cake-candles">
+
+                        <span class="candle">
+                            <span class="candle-flame"></span>
+                        </span>
+
+                        <span class="candle">
+                            <span class="candle-flame"></span>
+                        </span>
+
+                        <span class="candle">
+                            <span class="candle-flame"></span>
+                        </span>
+
+                    </div>
+
+                    <div class="cake">
+
+                        <div class="cake-top"></div>
+
+                        <div class="cake-middle"></div>
+
+                        <div class="cake-bottom"></div>
+
+                        <div
+                            class="cake-decoration"
+                            aria-hidden="true"
+                        >
+                            ♥ ♥ ♥
+                        </div>
+
+                    </div>
+
+                    <div class="cake-plate"></div>
+
+                </div>
+
+                <!-- Mensaje de cumpleaños -->
+                <div class="birthday-message">
+
+                    <p>
+                        Que este nuevo año de vida te regale
+                        muchísimas razones para sonreír,
+                        momentos inolvidables y experiencias
+                        maravillosas.
+                    </p>
+
+                    <p>
+                        Espero que hoy recibas todo lo bonito
+                        que mereces.
+                    </p>
+
+                    <span
+                        class="birthday-heart"
+                        aria-hidden="true"
+                    >
+                        ♥
+                    </span>
+
+                </div>
+
+                <!-- Continuación -->
+                <button
+                    class="birthday-continue"
+                    id="birthdayContinue"
+                    type="button"
+                >
+                    Hay algo más para ti ♥
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             ESCENA 3: REGALO SORPRESA
+             ========================================== -->
+
+        <section
+            class="gift-screen"
+            id="giftScreen"
+            hidden
+            aria-label="Regalo sorpresa para Gabriana"
+        >
+
+            <div class="gift-content">
+
+                <p class="gift-eyebrow">
+                    A LITTLE SOMETHING FOR YOU
+                </p>
+
+                <h2 class="gift-title">
+                    Hay algo especial
+                    <span>esperándote...</span>
+                </h2>
+
+                <p class="gift-subtitle">
+                    Preparé un pequeño regalo para ti.
+                </p>
+
+                <!-- Caja de regalo interactiva -->
+                <div class="gift-container">
+
+                    <div
+                        class="gift-box"
+                        id="giftBox"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Abrir regalo"
+                    >
+
+                        <!-- Tapa del regalo -->
+                        <div
+                            class="gift-lid"
+                            id="giftLid"
+                        >
+
+                            <span
+                                class="gift-bow"
+                                aria-hidden="true"
+                            >
+                                ♥
+                            </span>
+
+                        </div>
+
+                        <!-- Cuerpo de la caja -->
+                        <div class="gift-body">
+
+                            <span class="gift-ribbon-vertical"></span>
+
+                            <span class="gift-ribbon-horizontal"></span>
+
+                            <span
+                                class="gift-heart"
+                                aria-hidden="true"
+                            >
+                                ♥
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Brillo que aparece al abrir -->
+                    <div
+                        class="gift-glow"
+                        id="giftGlow"
+                        aria-hidden="true"
+                    ></div>
+
+                </div>
+
+                <p
+                    class="gift-instruction"
+                    id="giftInstruction"
+                >
+                    Toca el regalo para descubrir lo que guarda ♥
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             ESCENA 4: GALERÍA DE FOTOGRAFÍAS
+             ========================================== -->
+
+        <section
+            class="gallery-screen"
+            id="galleryScreen"
+            hidden
+        >
+
+            <div class="gallery-content">
+
+                <span class="gallery-eyebrow">
+                    LITTLE MOMENTS, BEAUTIFUL MEMORIES
+                </span>
+
+                <h2 class="gallery-title">
+                    Un pequeño espacio
+                    <span>para ti, Gabriana.</span>
+                </h2>
+
+                <p class="gallery-subtitle">
+                    Porque hay momentos y personas que merecen
+                    quedarse guardados de una manera especial.
+                </p>
+
+                <!-- Las fotografías se generan con JavaScript -->
+                <div
+                    class="gallery-grid"
+                    id="galleryGrid"
+                ></div>
+
+                <!-- Mensaje final de la galería -->
+                <div class="gallery-final-message">
+
+                    <p>
+                        Y que nunca te falten motivos para sonreír. ♥
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         SCRIPTS DE INTERACCIÓN
+         ========================================== -->
+
+    <script src="js/envelope.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/gift.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+
+</body>
+
+</html>
